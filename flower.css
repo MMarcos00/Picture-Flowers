@@ -1,0 +1,462 @@
+/* ========================================= */
+/* NAVEGACIÓN */
+/* ========================================= */
+
+.arrow {
+
+    position: fixed;
+
+    top: 50%;
+
+    z-index: 10;
+
+    transform: translateY(-50%);
+
+    width: 44px;
+
+    height: 44px;
+
+    margin: 0;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #fff;
+
+    box-shadow: 0 3px 20px #18071245;
+
+    left: max(12px, env(safe-area-inset-left));
+
+    display: grid;
+
+    place-items: center;
+
+    cursor: pointer;
+
+    transition:
+            background 0.3s ease,
+            box-shadow 0.3s ease;
+}
+
+.arrow::after {
+
+    content: "";
+
+    width: 11px;
+
+    height: 11px;
+
+    border: solid #22171c;
+
+    border-width: 0 1.7px 1.7px 0;
+
+    transform: translateX(2px) rotate(135deg);
+}
+
+.forward {
+
+    left: auto;
+
+    right: max(12px, env(safe-area-inset-right));
+}
+
+.forward::after {
+
+    transform: translateX(-2px) rotate(-45deg);
+}
+
+.arrow:hover,
+.arrow:focus-visible {
+
+    background: #ffe1da;
+
+    box-shadow: 0 0 25px #ffb7a155;
+}
+
+button:focus-visible {
+
+    outline: 3px solid #ffb7a1;
+
+    outline-offset: 4px;
+}
+
+/* ========================================= */
+/* FONDO ROMÁNTICO */
+/* ========================================= */
+
+body.in-bloom {
+
+    background: radial-gradient(
+            ellipse at 50% 40%,
+            #32101e,
+            #130911 50%,
+            #09060b 85%
+    );
+
+    padding-inline: 0;
+
+    overflow-x: hidden;
+}
+
+.in-bloom .experience {
+
+    width: 100%;
+
+    max-width: 100%;
+}
+
+/* ========================================= */
+/* SEGUNDA PANTALLA */
+/* ========================================= */
+
+#rose {
+
+    position: relative;
+
+    animation: flowerEntrance 1.2s ease both;
+}
+
+#rose .heading {
+
+    margin: 0 12px;
+}
+
+#name {
+
+    font-family: Georgia, serif;
+
+    font-weight: 400;
+
+    color: #fff1e4;
+}
+
+#name em {
+
+    color: #ffb6b9;
+
+    font-weight: 400;
+
+    text-shadow:
+            0 0 20px #ff879755,
+            0 0 45px #ff658633;
+}
+
+/* ========================================= */
+/* FLOR INTERACTIVA */
+/* ========================================= */
+
+#bloom {
+
+    display: block;
+
+    width: min(100%, 1100px);
+
+    height: 65vh;
+
+    height: clamp(
+            310px,
+            100svh - 260px,
+            850px
+    );
+
+    margin: auto;
+
+    cursor: grab;
+
+    touch-action: none;
+
+    user-select: none;
+
+    -webkit-user-select: none;
+
+    -webkit-touch-callout: none;
+
+    background: radial-gradient(
+            ellipse at 50% 38%,
+            #ff638510,
+            transparent 64%
+    );
+}
+
+#bloom:active {
+
+    cursor: grabbing;
+}
+
+#bloom:focus-visible {
+
+    outline: 1px solid #ffb6b9;
+
+    outline-offset: -3px;
+}
+
+/* ========================================= */
+/* FRASES ROMÁNTICAS */
+/* ========================================= */
+
+.verse {
+
+    min-height: 58px;
+
+    padding: 0 16px;
+
+    text-align: center;
+}
+
+#words {
+
+    display: block;
+
+    font-family: Georgia, serif;
+
+    font-style: italic;
+
+    font-weight: 400;
+
+    font-size: clamp(
+            1.28rem,
+            4vw,
+            1.8rem
+    );
+
+    color: #ffd6cd;
+
+    text-shadow: 0 0 22px #ff849944;
+}
+
+#language {
+
+    display: block;
+
+    margin-top: 6px;
+
+    color: #dea791;
+
+    letter-spacing: 0.16em;
+
+    text-transform: uppercase;
+
+    font-size: 0.72rem;
+}
+
+/* ========================================= */
+/* BOTONES DE CONTROL */
+/* ========================================= */
+
+.actions {
+
+    display: flex;
+
+    gap: 8px;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    padding-inline: 8px;
+}
+
+.actions button {
+
+    margin-top: 8px;
+
+    min-height: 44px;
+
+    border: 1px solid #75564a;
+
+    background: #ffffff05;
+
+    color: #fff1e4;
+
+    border-radius: 30px;
+
+    padding: 10px 18px;
+
+    font-size: 0.82rem;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.actions button:hover {
+
+    background: #392228;
+
+    border-color: #e6bd8f;
+
+    box-shadow: 0 0 20px #ff879725;
+}
+
+.actions button:active {
+
+    transform: scale(0.95);
+}
+
+/* ========================================= */
+/* ANIMACIÓN DE ENTRADA */
+/* ========================================= */
+
+@keyframes flowerEntrance {
+
+    from {
+
+        opacity: 0;
+
+    }
+
+    to {
+
+        opacity: 1;
+
+    }
+}
+
+/* ========================================= */
+/* TELÉFONOS Y TABLETS */
+/* ========================================= */
+
+@media (max-width: 680px) {
+
+    .arrow {
+
+        width: 40px;
+
+        height: 40px;
+
+        min-height: 40px;
+    }
+
+    #portrait {
+
+        position: relative;
+    }
+
+    #portrait .arrow {
+
+        position: absolute;
+
+        top: 50%;
+
+        right: 8px;
+    }
+
+    #rose .arrow {
+
+        position: absolute;
+
+        top: 50%;
+
+        left: 8px;
+    }
+
+    #name {
+
+        font-size: clamp(
+                1.8rem,
+                7vw,
+                2.5rem
+        );
+    }
+
+    .actions button {
+
+        font-size: 0.78rem;
+
+        padding: 10px 14px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    #bloom {
+
+        height: clamp(
+                288px,
+                100svh - 250px,
+                660px
+        );
+    }
+
+    .actions {
+
+        gap: 6px;
+    }
+
+    .actions button {
+
+        padding-inline: 11px;
+
+        font-size: 0.76rem;
+    }
+}
+
+/* ========================================= */
+/* TELÉFONOS EN HORIZONTAL */
+/* ========================================= */
+
+@media (max-height: 520px) and (orientation: landscape) {
+
+    .in-bloom {
+
+        padding-block: 12px;
+    }
+
+    #rose {
+
+        display: grid;
+
+        grid-template-columns: 54% 46%;
+
+        align-items: center;
+    }
+
+    #bloom {
+
+        grid-area: 1 / 1 / 4 / 2;
+
+        height: 90svh;
+    }
+
+    #rose .heading,
+    .verse,
+    .actions {
+
+        grid-column: 2;
+    }
+
+    #rose h1 {
+
+        font-size: 1.65rem;
+    }
+
+    #rose .heading {
+
+        margin-top: 4px;
+    }
+
+    #rose .actions button {
+
+        padding: 6px 9px;
+    }
+}
+
+/* ========================================= */
+/* ACCESIBILIDAD */
+/* ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #rose {
+
+        animation: none;
+    }
+}
+
+[hidden] {
+
+    display: none !important;
+}

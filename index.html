@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#0c090b">
+
+    <title>Para Daniela ♡</title>
+
+    <!-- Estilos -->
+
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="stylesheet" href="flower.css">
+
+    <!-- Scripts -->
+
+    <script src="script.js" defer></script>
+
+    <script src="flower.js" defer></script>
+
+    <script src="music.js" defer></script>
+
+</head>
+
+<body>
+
+<main class="experience">
+
+    <!-- ===================================== -->
+    <!-- PRIMERA PANTALLA -->
+    <!-- ===================================== -->
+
+    <section id="portrait">
+
+        <header class="heading">
+
+            <p>Un recuerdo de nosotros</p>
+
+            <h1>Mi obra de arte favorita</h1>
+
+        </header>
+
+        <div class="frame">
+
+            <canvas id="painting"
+                    width="1120"
+                    height="840"
+                    role="img"
+                    aria-label="Una pintura animada de nosotros dos">
+
+                Tu navegador no admite el lienzo animado.
+
+            </canvas>
+
+        </div>
+
+        <div class="footer">
+
+            <p id="status" role="status">
+
+                Preparando nuestro recuerdo...
+
+            </p>
+
+            <div class="progress"
+                 id="progress"
+                 aria-hidden="true">
+
+                <span id="progressBar"></span>
+
+            </div>
+
+            <div class="dedication" id="dedication">
+
+                <p>
+                    Si pudiera pintar todos mis recuerdos favoritos,
+                </p>
+
+                <strong>
+                    tú estarías en cada uno de ellos. ♡
+                </strong>
+
+                <button id="replay"
+                        type="button"
+                        disabled>
+
+                    ↻ Volver a ver
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Flecha siguiente -->
+
+        <button type="button"
+                id="next"
+                class="arrow forward"
+                aria-label="Ver la flor de Daniela"
+                hidden>
+        </button>
+
+    </section>
+
+    <!-- ===================================== -->
+    <!-- SEGUNDA PANTALLA -->
+    <!-- ===================================== -->
+
+    <section id="rose"
+             hidden
+             aria-labelledby="name">
+
+        <header class="heading">
+
+            <p>En todos los idiomas</p>
+
+            <h1 id="name">
+
+                Te amo, <em>Daniela</em>
+
+            </h1>
+
+        </header>
+
+        <!-- Flor tridimensional -->
+
+        <canvas id="bloom"
+                tabindex="0"
+                aria-label="Flor de palabras de amor. Arrastra en cualquier dirección para girar. Pellizca para ajustar el zoom.">
+
+        </canvas>
+
+        <!-- Flecha regresar -->
+
+        <button type="button"
+                id="back"
+                class="arrow"
+                aria-label="Volver a nuestra foto">
+        </button>
+
+        <!-- Frases románticas -->
+
+        <div class="verse">
+
+            <span id="words" dir="auto"></span>
+
+            <small id="language"></small>
+
+        </div>
+
+        <!-- Controles -->
+
+        <div class="actions">
+
+            <button type="button" id="again">
+
+                Volver a florecer
+
+            </button>
+
+            <button type="button" id="zoom">
+
+                Acercar
+
+            </button>
+
+            <button type="button" id="reset">
+
+                Centrar
+
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- ========================================= -->
+<!-- MÚSICA CONTINUA -->
+<!-- ========================================= -->
+
+<audio id="backgroundMusic"
+       src="./assets/coro.mp3"
+       preload="auto"
+       loop>
+</audio>
+
+<!-- ========================================= -->
+<!-- VENTANA INICIAL -->
+<!-- ========================================= -->
+
+<dialog id="musicDialog"
+        class="music-dialog"
+        aria-labelledby="musicTitle"
+        aria-describedby="musicMessage">
+
+    <span class="music-heart" aria-hidden="true">
+
+        ♡
+
+    </span>
+
+    <h2 id="musicTitle">
+
+        Para ti, mi amor
+
+    </h2>
+
+    <p id="musicMessage">
+
+        Este recuerdo tiene una canción especial.
+
+    </p>
+
+    <p class="song-title">
+
+        The End Of The World · SIENNA SPIRO
+
+    </p>
+
+    <button id="musicPlay"
+            class="music-primary"
+            type="button">
+
+        ♫ Comenzar con música
+
+    </button>
+
+    <button id="musicSkip"
+            class="music-secondary"
+            type="button">
+
+        Continuar sin música
+
+    </button>
+
+</dialog>
+
+</body>
+</html>
